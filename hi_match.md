@@ -21,7 +21,7 @@ Detailed instructions for each step is shown below:
 
 ---
 
-### 1. Connecting to Data
+### 1. Connect to Data
 
 Before using other widgets, you must connect to the connectome hemilineage tract database using the **Connect** button. You will need to specify the path to the database the first time; the path will be saved for future use.
 
@@ -31,7 +31,7 @@ Before using other widgets, you must connect to the connectome hemilineage tract
 
 ---
 
-### 2. Loading results
+### 2. Load results
 
 By default, Hi Match will create an empty results table for each query image and save it to the specified save path along with the image. The results table will be named `[image_name]_results.csv`. It contains the following columns:
 - **Hemilineage**: The hemilineage name in Ito-Lee style.
@@ -102,7 +102,7 @@ The matching results will be displayed in the results table, ranked by NBLAST sc
 
 Use the check box before the table to switch between displaying all mathcing results or the most recent matching results. By default, the must recent matching results are displayed.
 
-### 8. Displaying results
+### 8. Display results
 
 -   **Usage**: With "tract" or "whole neuron" selected, click **Update Display**. The corresponding type of hemilineage data will be added to the current viewer as layers named `[hemilineage_name]_[type]`.
 
