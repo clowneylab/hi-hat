@@ -1,10 +1,10 @@
 # Hi-HAT
 
-[![License MIT](https://img.shields.io/pypi/l/hi-hat.svg?color=green)](https://github.com/Yiijee/hi-hat/raw/main/LICENSE)
+[![License MIT](https://img.shields.io/pypi/l/hi-hat.svg?color=green)](https://github.com/clowneylab/hi-hat/raw/main/LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/hi-hat.svg?color=green)](https://pypi.org/project/hi-hat)
 [![Python Version](https://img.shields.io/pypi/pyversions/hi-hat.svg?color=green)](https://python.org)
-[![tests](https://github.com/Yiijee/hi-hat/workflows/tests/badge.svg)](https://github.com/Yiijee/hi-hat/actions)
-[![codecov](https://codecov.io/gh/Yiijee/hi-hat/branch/main/graph/badge.svg)](https://codecov.io/gh/Yiijee/hi-hat)
+[![tests](https://github.com/clowneylab/hi-hat/workflows/tests/badge.svg)](https://github.com/clowneylab/hi-hat/actions)
+[![codecov](https://codecov.io/gh/clowneylab/hi-hat/branch/main/graph/badge.svg)](https://codecov.io/gh/clowneylab/hi-hat)
 [![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/hi-hat)](https://napari-hub.org/plugins/hi-hat)
 [![npe2](https://img.shields.io/badge/plugin-npe2-blue?link=https://napari.org/stable/plugins/index.html)](https://napari.org/stable/plugins/index.html)
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-purple.json)](https://github.com/copier-org/copier)
@@ -51,12 +51,12 @@ conda activate <env_name>
 
 To install latest development version :
 ```
-pip install "git+https://github.com/Yiijee/hi-hat.git#egg=hi-hat[all]"
+pip install "git+https://github.com/clowneylab/hi-hat.git#egg=hi-hat[all]"
 ```
 
 To clone this repo and make edits:
 ```
-git clone https://github.com/Yiijee/hi-hat.git
+git clone https://github.com/clowneylab/hi-hat.git
 cd hi-hat
 pip install -e ".[all]"
 ```
@@ -73,7 +73,7 @@ The napari user interface will appear. You can then navigate to **Plugins > Hi-H
 
 You can drag and drop a **single-channel, registered** .nrrd or .tif image into the user interface to open it.
 
->Check [this document](https://github.com/Yiijee/flybrain_registration/blob/main/GL_cmtk_code/GL_warp_batch_JRC2018U_usage.md) about registration codes.
+>Check [this document](https://github.com/clowneylab/flybrain_registration/blob/main/GL_cmtk_code/GL_warp_batch_JRC2018U_usage.md) about registration codes.
 
 ### Hi Match
 
@@ -112,7 +112,7 @@ If you encounter any problems, please [file an issue] along with a detailed desc
 [Mozilla Public License 2.0]: https://www.mozilla.org/media/MPL/2.0/index.txt
 [napari-plugin-template]: https://github.com/napari/napari-plugin-template
 
-[file an issue]: https://github.com/Yiijee/hi-hat/issues
+[file an issue]: https://github.com/clowneylab/hi-hat/issues
 
 [napari]: https://github.com/napari/napari
 [tox]: https://tox.readthedocs.io/en/latest/
