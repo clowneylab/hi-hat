@@ -9,6 +9,10 @@ https://napari.org/stable/plugins/building_a_plugin/guides.html#readers
 import nrrd
 import numpy as np
 import tifffile
+from napari.utils.notifications import show_info
+import SimpleITK as sitk
+import os
+import tempfile
 
 
 def napari_get_reader(path):
@@ -34,6 +38,53 @@ def napari_get_reader(path):
     return reader_function
 
 
+def _resample_nrrd(input_path, new_size, units):
+    """
+    Resamples an NRRD image and adds unit information to the header.
+    Returns the path to a temporary file with the resampled image.
+    """
+    image = sitk.ReadImage(input_path, sitk.sitkFloat32)
+
+    original_size = image.GetSize()
+    original_spacing = image.GetSpacing()
+
+    new_spacing = [
+        original_spacing[0] * (original_size[0] / new_size[0]),
+        original_spacing[1] * (original_size[1] / new_size[1]),
+        original_spacing[2] * (original_size[2] / new_size[2])
+    ]
+
+    resampler = sitk.ResampleImageFilter()
+    resampler.SetOutputSpacing(new_spacing)
+    resampler.SetSize(new_size)
+    resampler.SetOutputDirection(image.GetDirection())
+    resampler.SetOutputOrigin(image.GetOrigin())
+    resampler.SetTransform(sitk.Transform())
+    resampler.SetDefaultPixelValue(image.GetPixelIDValue())
+    resampler.SetInterpolator(sitk.sitkLinear)
+
+    resampled_image = resampler.Execute(image)
+    resampled_image = sitk.Cast(resampled_image, sitk.sitkUInt16)
+
+    # Create a temporary file to save the resampled image
+    temp_dir = tempfile.gettempdir()
+    temp_sitk_path = os.path.join(temp_dir, "resampled_temp.nrrd")
+    
+    sitk.WriteImage(resampled_image, temp_sitk_path, True)
+
+    # Use pynrrd to add units and save to another temp file
+    data, header = nrrd.read(temp_sitk_path)
+    header['space units'] = units
+    
+    final_temp_path = os.path.join(temp_dir, "final_resampled_temp.nrrd")
+    nrrd.write(final_temp_path, data, header=header, compression_level=1)
+    
+    # Clean up the intermediate temporary file
+    os.remove(temp_sitk_path)
+    
+    return final_temp_path
+
+
 def reader_function(path):
     """Takes a path and returns a list of LayerData tuples.
 
@@ -51,19 +102,34 @@ def reader_function(path):
             viewer.add_* method in napari, and layer_type is a lower-case
             string naming the type of layer.
     """
-    # Read the file
-    if path.endswith(".nrrd"):
-        data, header = nrrd.read(path)
-        data = np.array(data)
-        data = np.transpose(data, (2, 1, 0))
-    else:  # .tiff or .tif
-        data = tifffile.imread(path)
+    # handle both a string and a list of strings
+    paths = [path] if isinstance(path, str) else path
+    
+    # Define target properties
+    target_shape = (1652, 773, 456)
+    target_units = ['microns', 'microns', 'microns']
 
-    # check the dimensions
-    if data.shape != (456, 773, 1652):
-        raise ValueError(
-            f"Data shape {data.shape} does not match expected shape (456, 773, 1652)"
-        )
+    # load all files into array
+    data, header = nrrd.read(paths[0])
+    
+    image_path = paths[0]
+    resampled = False
+
+    # Check if the data is in the expected shape or has the correct units
+    if data.shape != target_shape or header.get('space units') != target_units:
+        show_info(f"Image shape {data.shape} or units are not standard. Resampling to {target_shape} with {target_units}.")
+        image_path = _resample_nrrd(paths[0], target_shape, target_units)
+        resampled = True
+
+    # Load the (potentially resampled) data
+    data, header = nrrd.read(image_path)
+
+    if resampled:
+        # Clean up the final temporary file after reading
+        os.remove(image_path)
+
+    # from https://github.com/SainsburyWellcomeCentre/amap-python
+    data = np.transpose(data, (2, 1, 0))
 
     # optional kwargs for the corresponding viewer.add_* method
     add_kwargs = {
